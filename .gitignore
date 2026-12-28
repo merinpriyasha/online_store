@@ -1,0 +1,9 @@
+# Virtual environment
+.venv/
+
+# Environment variables and secrets
+.env
+
+# PyCharm settings
+.idea/
+
