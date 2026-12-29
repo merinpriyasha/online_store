@@ -19,3 +19,13 @@ CREATE TABLE IF NOT EXISTS  products (
         FOREIGN KEY (category_id)
         REFERENCES categories(category_id)
 );
+
+
+CREATE TABLE IF NOT EXISTS customers (
+    customer_id SERIAL PRIMARY KEY,
+    full_name VARCHAR(150) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    contact_number VARCHAR(12) NOT NULL CHECK (contact_number ~ '^(0[0-9]{9}|[+]94[0-9]{9})$'),
+    delivery_address TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

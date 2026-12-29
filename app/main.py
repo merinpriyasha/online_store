@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Depends
 from app.routers.product_router import product_router
 from app.routers.category_router import category_router
+from app.routers.customer_router import customer_router
 from contextlib import asynccontextmanager
 from app.database.init_db import create_tables
 
@@ -20,6 +21,7 @@ app = FastAPI(
 
 app.include_router(category_router)
 app.include_router(product_router)
+app.include_router(customer_router)
 
 
 @app.get("/")
