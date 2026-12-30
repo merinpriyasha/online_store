@@ -36,7 +36,7 @@ def create_tables():
 
     finally:
 
-        # Close the connection generator
+        # close the connection generator
         try:
             next(db_generator)
         except StopIteration:

@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Depends
+import uvicorn
 
 from app.routers.product_router import product_router
 from app.routers.category_router import category_router
@@ -28,6 +29,10 @@ app.include_router(customer_router)
 app.include_router(order_router)
 
 
-@app.get("/")
-def home():
-    return {"message": "Online Store API is running"}
+if __name__ == "__main__":
+    uvicorn.run(
+        "app.main:app",
+        host="127.0.0.1",
+        port=8000,
+        reload=True
+    )

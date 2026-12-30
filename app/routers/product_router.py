@@ -27,8 +27,7 @@ def get_all_products( db: Connection = Depends(get_db)):
 
 
 # retrieve product by ID
-@product_router.get("/{product_id}", response_model=ProductResponse, status_code=status.HTTP_200_OK
-)
+@product_router.get("/{product_id}", response_model=ProductResponse, status_code=status.HTTP_200_OK)
 def get_product_by_id(product_id: str, db: Connection = Depends(get_db)):
 
     return product_controller.get_product_by_id(product_id, db)
@@ -36,6 +35,7 @@ def get_product_by_id(product_id: str, db: Connection = Depends(get_db)):
 # update product
 @product_router.put("/{product_id}", response_model=ProductResponse, status_code=status.HTTP_200_OK)
 def update_product( product_id: str, product: ProductUpdate, db: Connection = Depends(get_db)):
+
     return product_controller.update_product( product_id, product, db )
 
 # delete product
