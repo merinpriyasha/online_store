@@ -19,7 +19,7 @@ class CustomerUpdate(BaseModel):
 
 # returning customer information
 class CustomerResponse(BaseModel):
-    customer_id: int
+    customer_id: str
     full_name: str
     email: EmailStr
     contact_number: str

@@ -4,11 +4,11 @@ from decimal import Decimal
 
 @dataclass
 class Product:
-    product_id: int
+    product_id: str
     product_name: str
     description: str | None
     price: Decimal
     stock_quantity: int
-    category_id: int
+    category_id: str
     created_at: datetime
 

@@ -29,21 +29,21 @@ def get_all_products( db: Connection = Depends(get_db)):
 # retrieve product by ID
 @product_router.get("/{product_id}", response_model=ProductResponse, status_code=status.HTTP_200_OK
 )
-def get_product_by_id(product_id: int, db: Connection = Depends(get_db)):
+def get_product_by_id(product_id: str, db: Connection = Depends(get_db)):
 
     return product_controller.get_product_by_id(product_id, db)
 
 # update product
 @product_router.put("/{product_id}", response_model=ProductResponse, status_code=status.HTTP_200_OK)
-def update_product( product_id: int, product: ProductUpdate, db: Connection = Depends(get_db)):
+def update_product( product_id: str, product: ProductUpdate, db: Connection = Depends(get_db)):
     return product_controller.update_product( product_id, product, db )
 
 # delete product
 @product_router.delete("/{product_id}", status_code=status.HTTP_200_OK)
-def delete_product( product_id: int, db: Connection = Depends(get_db)):
+def delete_product( product_id: str, db: Connection = Depends(get_db)):
     return product_controller.delete_product( product_id, db )
 
 # retrieve products by category
 @product_router.get("/category/{category_id}", response_model=list[ProductResponse], status_code=status.HTTP_200_OK )
-def get_products_by_category( category_id: int, db: Connection = Depends(get_db)):
+def get_products_by_category( category_id: str, db: Connection = Depends(get_db)):
     return product_controller.get_products_by_category( category_id, db )

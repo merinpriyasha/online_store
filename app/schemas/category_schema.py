@@ -19,7 +19,7 @@ class CategoryPatch(BaseModel):
     description: str | None = None
 
 class CategoryResponse(BaseModel):
-    category_id: int
+    category_id: str
     category_name: str
     description: str | None
     created_at: datetime

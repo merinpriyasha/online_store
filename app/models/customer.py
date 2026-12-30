@@ -3,7 +3,7 @@ from datetime import datetime
 
 @dataclass
 class Customer:
-    customer_id: int
+    customer_id: str
     full_name: str
     email: str
     contact_number: str

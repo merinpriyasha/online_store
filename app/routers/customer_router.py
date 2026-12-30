@@ -25,19 +25,19 @@ def get_all_customers( db: Connection = Depends(get_db)):
 
 # retrieve a customer by ID
 @customer_router.get("/{customer_id}", response_model=CustomerResponse, status_code=status.HTTP_200_OK)
-def get_customer_by_id( customer_id: int, db: Connection = Depends(get_db)):
+def get_customer_by_id( customer_id: str, db: Connection = Depends(get_db)):
     return customer_controller.get_customer_by_id(
         customer_id, db
     )
 
 # Update customer information
 @customer_router.put( "/{customer_id}", response_model=CustomerResponse, status_code=status.HTTP_200_OK)
-def update_customer( customer_id: int, customer: CustomerUpdate, db: Connection = Depends(get_db)):
+def update_customer( customer_id: str, customer: CustomerUpdate, db: Connection = Depends(get_db)):
     return customer_controller.update_customer(
         customer_id, customer, db
     )
 
 # Delete a customer
 @customer_router.delete("/{customer_id}", status_code=status.HTTP_200_OK)
-def delete_customer( customer_id: int, db: Connection = Depends(get_db)):
+def delete_customer( customer_id: str, db: Connection = Depends(get_db)):
     return customer_controller.delete_customer(customer_id, db)
