@@ -150,18 +150,3 @@ Once the application is running, open your browser and visit:
 **Swagger UI:**
 
 http://127.0.0.1:8000/docs
-
-
-## 11. API Testing
-
-The API endpoints can be tested using Swagger UI.
-
-Recommended testing order:
-
-1. Create categories.
-2. Create products.
-3. Register customers.
-4. Create customer orders.
-5. Retrieve and update orders.
-6. Test order cancellation and verify product stock updates.
-
